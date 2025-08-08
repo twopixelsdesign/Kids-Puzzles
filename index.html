@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kids Puzzle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- PWA / iOS install support -->
+    <meta name="theme-color" content="#0f172a">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Kids Puzzle">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-emoji">🧩</span>
+        <h1>Kids Puzzle</h1>
+      </div>
+      <div class="controls">
+        <label class="file-upload">
+          <input id="imageInput" type="file" accept="image/*" />
+          <span>Upload Image</span>
+        </label>
+        <label class="select-wrapper">
+          <span>Pieces</span>
+          <select id="piecesSelect">
+            <option value="4">4</option>
+            <option value="8">8</option>
+            <option value="12">12</option>
+            <option value="16" selected>16</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+        <button id="newGameBtn" class="primary">Start / New</button>
+        <button id="shuffleBtn">Shuffle</button>
+        <button id="previewBtn" class="ghost">Preview</button>
+        <button id="musicBtn" class="music on" aria-pressed="true">Music: On</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel">
+        <div class="board-header">
+          <div class="stats">
+            <div class="stat"><span>Moves</span><strong id="moves">0</strong></div>
+            <div class="stat"><span>Time</span><strong id="time">00:00</strong></div>
+          </div>
+          <div class="hint">Tip: Tap a piece, then tap a spot to place it</div>
+        </div>
+        <div id="board" class="board" aria-label="Puzzle board" role="grid"></div>
+      </section>
+      <aside class="tray-panel">
+        <h2>Pieces</h2>
+        <div id="tray" class="tray" aria-label="Shuffled pieces" role="list"></div>
+      </aside>
+    </main>
+
+    <div id="previewOverlay" class="preview-overlay" hidden>
+      <div class="preview-dialog">
+        <h3>Preview</h3>
+        <div class="preview-image-wrap">
+          <img id="previewImage" alt="Puzzle preview" />
+        </div>
+        <button id="closePreviewBtn" class="primary">Close</button>
+      </div>
+    </div>
+
+    <div id="winOverlay" class="win-overlay" hidden>
+      <div class="win-card">
+        <div class="trophy">🏆</div>
+        <h2>Great job!</h2>
+        <p>You solved the puzzle!</p>
+        <div class="win-stats">
+          <div><span>Moves</span><strong id="winMoves">0</strong></div>
+          <div><span>Time</span><strong id="winTime">00:00</strong></div>
+        </div>
+        <div class="win-actions">
+          <button id="playAgainBtn" class="primary">Play Again</button>
+          <button id="keepPlayingBtn">Keep Playing</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html> 

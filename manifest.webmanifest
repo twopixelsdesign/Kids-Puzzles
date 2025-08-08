@@ -1,0 +1,12 @@
+{
+  "name": "Kids Puzzle",
+  "short_name": "Puzzle",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "Upload a photo and solve a kid-friendly jigsaw puzzle with music.",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+} 
